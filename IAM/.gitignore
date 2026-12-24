@@ -1,0 +1,7 @@
+.env
+*.key
+*.pfx
+*.pem
+*.docx
+*.log
+ad_hc_*
