@@ -8,12 +8,12 @@ Academic team project by seven students at ESPRIT. The lab connects a sample HR-
 flowchart LR
   HR[HR CSV] --> MP[midPoint<br/>IGA and JML]
   MP -->|LDAP / LDAPS| AD[Active Directory<br/>DC01 · lab.local]
-  AD -->|LDAPS federation| KC[Keycloak<br/>hybrid-iam-lab]
+  AD -->|LDAPS federation| KC[Keycloak]
   KC -->|OIDC test token<br/>groups claim| APP[API test client]
   PC[PingCastle] -. health check .-> AD
 ```
 
-DC01 runs Windows Server 2022 Standard Evaluation for `lab.local` at internal address `192.168.56.10`. An Ubuntu VM is used for midPoint and Docker operations. The VMware release, VM sizing, and full network diagram are unspecified.
+The lab runs on VMware. DC01 (Windows Server 2022) hosts Active Directory and DNS for lab.local. An Ubuntu VM runs midPoint and Keycloak in Docker.
 
 ## Project process
 
