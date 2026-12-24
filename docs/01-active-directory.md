@@ -2,15 +2,15 @@
 
 ## Goal
 
-Build the lab domain and its OU and group structure on Windows Server 2022, then use security groups for basic role-based access control.
+Build the project domain and its OU and group structure on Windows Server 2022, then use security groups for basic role-based access control.
 
-## Lab details
+## Environment details
 
 DC01 is the domain controller for `lab.local`, with internal address `192.168.56.10` and VMware NAT/SSH address `192.168.142.158`. The domain functional level is Windows Server 2016. The OU layout includes `UserAccounts`, `Privileged`, `ServiceAccounts`, `Groups`, and `Servers`.
 
 ## Steps and commands
 
-1. Confirm the target is the isolated lab domain controller and that the Active Directory module is available.
+1. Confirm the target is the isolated project domain controller and that the Active Directory module is available.
 2. Review the OU and group names in [`01-ad-structure.ps1`](../scripts/01-ad-structure.ps1).
 3. From an elevated PowerShell session at the repository root, run:
 
@@ -52,4 +52,4 @@ Get-ADGroupMember -Identity GG-SOC-Users
 
 ## Result
 
-The lab has a domain controller, AD-integrated DNS zones, the documented OU structure, service accounts, and RBAC group membership. The AD domain and OU structure are lab-only examples.
+The project environment has a domain controller, AD-integrated DNS zones, the documented OU structure, service accounts, and RBAC group membership. The AD domain and OU structure are project examples.

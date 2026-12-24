@@ -2,7 +2,7 @@
 
 ## Goal
 
-Use PingCastle health checks to identify Active Directory risks, apply lab remediations, and compare before and after results.
+Use PingCastle health checks to identify Active Directory risks, apply project remediations, and compare before and after results.
 
 ## Steps and remediations
 

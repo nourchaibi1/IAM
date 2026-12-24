@@ -2,12 +2,12 @@
 
 ## Goal
 
-Reduce common domain risks with Group Policy, safer legacy protocol settings, auditing, and a separate fine-grained password policy for the privileged lab account.
+Reduce common domain risks with Group Policy, safer legacy protocol settings, auditing, and a separate fine-grained password policy for the project's privileged account.
 
 ## Steps and commands
 
 1. Review [`02-hardening.ps1`](../scripts/02-hardening.ps1) and verify the target GPO and domain before running it.
-2. From an elevated PowerShell session on the lab domain controller:
+2. From an elevated PowerShell session on the project domain controller:
 
    ```powershell
    Import-Module ActiveDirectory

@@ -1,5 +1,5 @@
 <#
-Reference implementation of the JML rules, written after the lab. Untested.
+Reference implementation of the JML rules, written after the project. Untested.
 Works directly on Active Directory. Preview first:
   .\jml-sync-reference.ps1 -CsvPath .\hr.csv -WhatIf
 CSV headers: employeeId,department,status

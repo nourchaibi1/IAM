@@ -1,4 +1,4 @@
-# Creates and links the hardening GPO. Test in a lab first.
+# Creates and links the hardening GPO. Test in the isolated project environment first.
 $gpo = "GPO-AD-Security-Hardening"
 New-GPO -Name $gpo
 Set-GPRegistryValue -Name $gpo -Key "HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters" -ValueName SMB1 -Type DWord -Value 0

@@ -1,4 +1,4 @@
-# Identity and Access Management Lab
+# Identity and Access Management Project
 
 Team project (7 students), ESPRIT. Automates the identity lifecycle from HR data to Active Directory, with Keycloak federation, AD hardening and PingCastle assessment.
 
@@ -13,7 +13,7 @@ flowchart LR
   PC[PingCastle] -. health check .-> AD
 ```
 
-The lab runs on VMware. DC01 (Windows Server 2022) hosts Active Directory and DNS for lab.local. An Ubuntu VM runs midPoint and Keycloak in Docker.
+The project runs on VMware. DC01 (Windows Server 2022) hosts Active Directory and DNS for lab.local. An Ubuntu VM runs midPoint and Keycloak in Docker.
 
 ## Project process
 
@@ -50,7 +50,7 @@ Active Directory structure and RBAC, Group Policy, SMB and NTLM hardening, advan
 
 ## How to run
 
-Use an isolated lab domain controller with the Active Directory and Group Policy PowerShell modules. Review each script and confirm its target objects before running it from the repository root in an elevated session:
+Use an isolated project domain controller with the Active Directory and Group Policy PowerShell modules. Review each script and confirm its target objects before running it from the repository root in an elevated session:
 
 ```powershell
 Import-Module ActiveDirectory
@@ -66,7 +66,7 @@ Import-Module ActiveDirectory
 .\scripts\jml-sync-reference.ps1 -CsvPath .\docs\sample_hr.csv -WhatIf
 ```
 
-[`jml-sync-reference.ps1`](scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the lab. It is untested and works directly on Active Directory. Use `-WhatIf` to preview. The sample headers are `employeeId,department,status`; `employeeId` is the unique key. These headers have not been checked against a live HR feed.
+[`jml-sync-reference.ps1`](scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the project. It is untested and works directly on Active Directory. Use `-WhatIf` to preview. The sample headers are `employeeId,department,status`; `employeeId` is the unique key. These headers have not been checked against a live HR feed.
 
 ## Challenges and next improvements
 
