@@ -1,6 +1,6 @@
 # Identity and Access Management Lab
 
-Academic team project by seven students at ESPRIT. The lab connects a sample HR-driven identity lifecycle to Active Directory, applies domain hardening, and demonstrates Keycloak federation and PingCastle assessment in a VMware environment.
+Team project (7 students), ESPRIT. Automates the identity lifecycle from HR data to Active Directory, with Keycloak federation, AD hardening and PingCastle assessment.
 
 ## Architecture
 
