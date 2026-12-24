@@ -1,3 +1,4 @@
-employee_id,department,status
-SAMPLE-001,Engineering,active
-SAMPLE-002,SOC,inactive
+employeeId,department,status
+E001,SOC,active
+E002,Engineering,active
+E003,SOC,inactive

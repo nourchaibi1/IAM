@@ -18,7 +18,9 @@ docker start midpoint
 docker ps
 ```
 
-A cron job runs the synchronization script once per minute. The script path and exact cron command are unavailable, so they are not reproduced here. Three successful runs returned HTTP 204 responses. This repository update did not execute the job.
+The lab's configured cron schedule ran once per minute, and three successful runs returned HTTP 204 responses. The original script was lost. The reference implementation below was written after the lab and operates directly on AD; it is not the original midPoint integration.
+
+[`jml-sync-reference.ps1`](../scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the lab. It is untested and works directly on Active Directory; it is not the original scheduled midPoint integration. Preview it with `-WhatIf` before any use. The sample CSV is illustrative and uses `employeeId,department,status`, with `employeeId` as the unique key.
 
 ## JML rules
 
@@ -52,8 +54,8 @@ Manual PowerShell evidence for the Mover RBAC update:
 
 ## Sample HR CSV
 
-[`sample_hr.csv`](sample_hr.csv) contains fictional sample records and is labelled as illustrative. Its header names have not been verified against the midPoint resource mapping. Do not import it into the lab until the expected schema is confirmed.
+[`sample_hr.csv`](sample_hr.csv) contains fictional sample records and is labelled as illustrative. Its header names have not been verified against a live HR feed or the midPoint resource mapping. Do not import it into the lab until the expected schema is confirmed.
 
 ## Result and next improvements
 
-The HR-to-midPoint-to-AD lifecycle applies automatic group enforcement. The repository does not contain the synchronization script or its deployment configuration, so another operator cannot reproduce the scheduled sync from this repository alone. Add those files as sanitized copies when available, and document the exact CSV mapping and cron command.
+The lab automation applied HR changes through midPoint to AD on a one-minute schedule. The included reference implementation operates directly on AD and does not recreate the original midPoint sync integration. The original deployment configuration, CSV mapping, and cron command remain unavailable.

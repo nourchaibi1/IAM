@@ -59,7 +59,14 @@ Import-Module GroupPolicy
 .\scripts\02-hardening.ps1
 ```
 
-The scripts create OUs, groups, a GPO, and a fine-grained password policy. They are not documented as idempotent and were not tested during this update. The midPoint synchronization script and its deployment configuration were not included in the supplied repository files, so no sync-run command is documented. [`sample_hr.csv`](docs/sample_hr.csv) is illustrative and its headers have not been checked against the live midPoint mapping.
+The PowerShell scripts create OUs, groups, a GPO, and a fine-grained password policy. They were not tested during this update. To preview the JML reference implementation without making system changes, run:
+
+```powershell
+Import-Module ActiveDirectory
+.\scripts\jml-sync-reference.ps1 -CsvPath .\docs\sample_hr.csv -WhatIf
+```
+
+[`jml-sync-reference.ps1`](scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the lab. It is untested and works directly on Active Directory. Use `-WhatIf` to preview. The sample headers are `employeeId,department,status`; `employeeId` is the unique key. These headers have not been checked against a live HR feed.
 
 ## Challenges and next improvements
 
