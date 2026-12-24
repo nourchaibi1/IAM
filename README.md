@@ -1,26 +1,69 @@
-# IAM: Identity and Access Management Lab
+# Identity and Access Management Lab
 
-Automated identity lifecycle from HR data to Active Directory and single sign-on, with AD hardening and auditing.
+Academic team project by seven students at ESPRIT. The lab connects a sample HR-driven identity lifecycle to Active Directory, applies domain hardening, and demonstrates Keycloak federation and PingCastle assessment in a VMware environment.
+
+## Architecture
 
 ```mermaid
 flowchart LR
-  HR[HR CSV] --> MP[midPoint] -->|LDAPS| AD[Active Directory]
-  AD -->|LDAPS| KC[Keycloak] -->|OIDC| T[Token with groups claim]
-  PC[PingCastle] -.audits.-> AD
+  HR[HR CSV] --> MP[midPoint<br/>IGA and JML]
+  MP -->|LDAP / LDAPS| AD[Active Directory<br/>DC01 · lab.local]
+  AD -->|LDAPS federation| KC[Keycloak<br/>hybrid-iam-lab]
+  KC -->|OIDC test token<br/>groups claim| APP[API test client]
+  PC[PingCastle] -. health check .-> AD
 ```
 
-## Highlights
+DC01 runs Windows Server 2022 Standard Evaluation for `lab.local` at internal address `192.168.56.10`. An Ubuntu VM is used for midPoint and Docker operations. The VMware release, VM sizing, and full network diagram are unspecified.
 
-- **Joiner-Mover-Leaver** automated every minute: provisioning, role change, access revocation
-- **RBAC** through AD security groups
-- **Keycloak federation** with AD groups in OIDC tokens
-- **Hardening:** PingCastle privileged-account risk reduced from **70 to 20** (overall 70 to 68)
+## Project process
 
-![Token groups claim](screenshots/05-keycloak/token-groups-claim.png)
+1. Import HR records into midPoint.
+2. Synchronize identities to Active Directory over LDAP/LDAPS.
+3. Apply joiner, mover, and leaver changes to account state and group membership.
+4. Federate Keycloak with AD over LDAPS and test an OIDC token containing a `groups` claim.
+5. Assess and remediate AD findings with PingCastle.
 
-## Stack
+**SSO foundation:** Keycloak with AD federation over LDAPS and OIDC tokens with a groups claim.
 
-Windows Server 2022, Active Directory, midPoint, Keycloak, PingCastle, Docker, Ubuntu
+## Results
+
+- Joiner: E002 was provisioned, enabled, and assigned to `GG-SOC-Users`.
+- Mover: E001 changed from Engineering to SOC and from `GG-SOC-Users` to `GG-SOC-Admins`.
+- Leaver: an inactive E001 account was disabled and removed from the SOC groups.
+- JML synchronization is automated on a one-minute schedule, with three successful executions and HTTP 204 responses.
+- PingCastle privileged-account risk moved from 70 to 20. Domain risk moved from 70 to 68; Anomalies rose from 53 to 68.
+- Keycloak synchronizes AD users and groups and produces OIDC tokens with a groups claim. A complete application SSO rollout is not established.
+
+The repository scripts were not run as part of this documentation update.
+
+## Skills shown
+
+Active Directory structure and RBAC, Group Policy, SMB and NTLM hardening, advanced auditing, fine-grained password policy, LDAP/LDAPS, certificate validation, identity lifecycle automation, Docker operations, Keycloak federation, OIDC claims, and PingCastle assessment.
+
+## Selected evidence
+
+- [Active Directory OU structure](screenshots/01-active-directory/ou-structure.png) · [Domain verification](screenshots/01-active-directory/domain-verification.png)
+- [Hardening settings](screenshots/02-hardening/settings-verified.png) · [Advanced auditing policy](screenshots/02-hardening/advanced-audit-policy-override.png)
+- [HR import completed](screenshots/03-midpoint-jml/hr-csv-import-task-success.png) · [Automated HR update](screenshots/03-midpoint-jml/automatic-hr-linked-user-update.png)
+- [PingCastle before](screenshots/04-pingcastle/before.png) · [PingCastle after](screenshots/04-pingcastle/after.png)
+- [Keycloak groups claim](screenshots/05-keycloak/token-groups-claim.png)
+
+## How to run
+
+Use an isolated lab domain controller with the Active Directory and Group Policy PowerShell modules. Review each script and confirm its target objects before running it from the repository root in an elevated session:
+
+```powershell
+Import-Module ActiveDirectory
+Import-Module GroupPolicy
+.\scripts\01-ad-structure.ps1
+.\scripts\02-hardening.ps1
+```
+
+The scripts create OUs, groups, a GPO, and a fine-grained password policy. They are not documented as idempotent and were not tested during this update. The midPoint synchronization script and its deployment configuration were not included in the supplied repository files, so no sync-run command is documented. [`sample_hr.csv`](docs/sample_hr.csv) is illustrative and its headers have not been checked against the live midPoint mapping.
+
+## Challenges and next improvements
+
+An AES-only Kerberos restriction had to be rolled back to avoid breaking integrations. PingCastle privileged-account risk improved while the Anomalies category increased and limited the overall score change. Remaining operational improvements include backup coverage, LAPS, centralized auditing, and event forwarding.
 
 ## Documentation
 
@@ -29,5 +72,3 @@ Windows Server 2022, Active Directory, midPoint, Keycloak, PingCastle, Docker, U
 3. [midPoint and JML](docs/03-midpoint-jml.md)
 4. [PingCastle](docs/04-pingcastle.md)
 5. [Keycloak](docs/05-keycloak.md)
-
-Setup scripts are in [`scripts/`](scripts). This is an isolated lab, not a production configuration.

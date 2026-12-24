@@ -1,27 +1,55 @@
 # Active Directory
 
-Windows Server 2022 Core, domain `lab.local`, DC `DC01`. OUs: UserAccounts, Privileged, ServiceAccounts, Groups, Servers. Roles: `GG-SOC-Admins`, `GG-SOC-Users`.
+## Goal
 
-## Domain controller
+Build the lab domain and its OU and group structure on Windows Server 2022, then use security groups for basic role-based access control.
 
-![domain-controller](../screenshots/01-active-directory/domain-controller.png)
+## Lab details
 
-## Ou structure
+DC01 is the domain controller for `lab.local`, with internal address `192.168.56.10` and VMware NAT/SSH address `192.168.142.158`. The domain functional level is Windows Server 2016. The OU layout includes `UserAccounts`, `Privileged`, `ServiceAccounts`, `Groups`, and `Servers`.
 
-![ou-structure](../screenshots/01-active-directory/ou-structure.png)
+## Steps and commands
 
-## Security groups
+1. Confirm the target is the isolated lab domain controller and that the Active Directory module is available.
+2. Review the OU and group names in [`01-ad-structure.ps1`](../scripts/01-ad-structure.ps1).
+3. From an elevated PowerShell session at the repository root, run:
 
-![security-groups](../screenshots/01-active-directory/security-groups.png)
+   ```powershell
+   Import-Module ActiveDirectory
+   .\scripts\01-ad-structure.ps1
+   ```
 
-## Group memberships
+4. The script creates the OUs and the global security groups `GG-SOC-Admins` and `GG-SOC-Users`.
+5. `jdoe` is in `GG-SOC-Admins`, and `asmith` is in `GG-SOC-Users`.
 
-![group-memberships](../screenshots/01-active-directory/group-memberships.png)
+The script was not run during this repository update. It creates objects without checking whether they already exist, so review the target domain before running it again.
 
-## Service accounts
+## Verification commands
 
-![service-accounts](../screenshots/01-active-directory/service-accounts.png)
+These are suggested read-only checks; they were not executed as part of this update.
 
-## Dns
+```powershell
+Get-ADDomain
+Get-ADDomainController -Identity DC01
+Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
+Get-ADGroup -Identity GG-SOC-Admins
+Get-ADGroup -Identity GG-SOC-Users
+Get-ADGroupMember -Identity GG-SOC-Admins
+Get-ADGroupMember -Identity GG-SOC-Users
+```
 
-![dns](../screenshots/01-active-directory/dns.png)
+## Screenshot proof
+
+![Domain controller details](../screenshots/01-active-directory/domain-controller.png)
+
+![Domain verification](../screenshots/01-active-directory/domain-verification.png)
+
+![OU structure](../screenshots/01-active-directory/ou-structure.png)
+
+![Group membership](../screenshots/01-active-directory/group-memberships.png)
+
+![Service accounts](../screenshots/01-active-directory/service-accounts.png)
+
+## Result
+
+The lab has a domain controller, AD-integrated DNS zones, the documented OU structure, service accounts, and RBAC group membership. The AD domain and OU structure are lab-only examples.

@@ -1,31 +1,58 @@
-# Hardening
+# Active Directory Hardening
 
-SMBv1 disabled, NTLMv2 only (LM/NTLMv1 refused), advanced auditing, and a fine-grained password policy for privileged accounts. An AES-only Kerberos restriction was rolled back to avoid breaking integrations.
+## Goal
 
-## Smbv1 disabled
+Reduce common domain risks with Group Policy, safer legacy protocol settings, auditing, and a separate fine-grained password policy for the privileged lab account.
 
-![smbv1-disabled](../screenshots/02-hardening/smbv1-disabled.png)
+## Steps and commands
 
-## Ntlmv2
+1. Review [`02-hardening.ps1`](../scripts/02-hardening.ps1) and verify the target GPO and domain before running it.
+2. From an elevated PowerShell session on the lab domain controller:
 
-![ntlmv2](../screenshots/02-hardening/ntlmv2.png)
+   ```powershell
+   Import-Module ActiveDirectory
+   Import-Module GroupPolicy
+   .\scripts\02-hardening.ps1
+   ```
 
-## Audit logon
+3. The script creates `GPO-AD-Security-Hardening`, sets the SMBv1 and NTLM compatibility registry values, links the GPO to the Domain Controllers OU, and creates `Privileged-Accounts-Policy` for `adm-jdoe`.
+4. The effective configuration disables SMBv1, keeps SMBv2 enabled, enforces NTLMv2, and refuses LM and NTLMv1. The AES-only Kerberos restriction was removed after it affected integrations.
+5. `GPO-Advanced-Auditing` is linked to Domain Controllers. Its configuration is not included in the repository scripts.
 
-![audit-logon](../screenshots/02-hardening/audit-logon.png)
+The script was not run during this repository update. It does not check for existing GPOs or policies before creating them.
 
-## Audit directory
+## Verification commands
 
-![audit-directory](../screenshots/02-hardening/audit-directory.png)
+These read-only checks are examples and were not executed here:
 
-## Password policy
+```powershell
+Get-GPO -Name GPO-AD-Security-Hardening
+Get-GPInheritance -Target 'OU=Domain Controllers,DC=lab,DC=local'
+Get-GPRegistryValue -Name GPO-AD-Security-Hardening `
+  -Key 'HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' `
+  -ValueName SMB1
+Get-GPRegistryValue -Name GPO-AD-Security-Hardening `
+  -Key 'HKLM\SYSTEM\CurrentControlSet\Control\Lsa' `
+  -ValueName LmCompatibilityLevel
+Get-ADFineGrainedPasswordPolicy -Identity Privileged-Accounts-Policy
+```
 
-![password-policy](../screenshots/02-hardening/password-policy.png)
+## Screenshot proof
 
-## Settings verified
+![SMBv1 policy](../screenshots/02-hardening/smbv1-disabled.png)
 
-![settings-verified](../screenshots/02-hardening/settings-verified.png)
+![Hardening GPO link](../screenshots/02-hardening/hardening-gpo-link.png)
 
-## Gpos linked
+![Advanced audit policy](../screenshots/02-hardening/advanced-audit-policy-override.png)
 
-![gpos-linked](../screenshots/02-hardening/gpos-linked.png)
+![Advanced auditing GPO linked](../screenshots/02-hardening/advanced-auditing-gpo-linked.png)
+
+![Settings verification](../screenshots/02-hardening/settings-verified.png)
+
+## Result and challenges
+
+PingCastle privileged-account risk fell from 70 to 20. The overall score moved from 70 to 68 because the Anomalies category increased from 53 to 68 and remained the highest category. The AES-only Kerberos restriction was a compatibility challenge.
+
+## Next improvements
+
+Remaining work includes backup coverage, LAPS, centralized auditing, and event forwarding. The audit GPO configuration is not present in the repository files.
