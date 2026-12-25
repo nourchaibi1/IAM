@@ -26,7 +26,7 @@ The project's configured cron schedule ran once per minute, and three successful
 
 | Event | HR change | Active Directory action | Project example |
 |---|---|---|---|
-| Joiner | New active worker | Create and enable account; assign the role group | E002 was enabled and assigned to `GG-SOC-Users` |
+| Joiner | New active worker | Provision and enable account; assign the role group | E002 was enabled and assigned to `GG-SOC-Users` |
 | Mover | Department changes from Engineering to SOC | Update the role group from `GG-SOC-Users` to `GG-SOC-Admins` | E001 was enabled and assigned to `GG-SOC-Admins` |
 | Leaver | Worker status changes to inactive | Disable account and remove SOC group access | E001 was disabled and removed from both SOC groups |
 

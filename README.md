@@ -59,7 +59,7 @@ Import-Module GroupPolicy
 .\scripts\02-hardening.ps1
 ```
 
-The PowerShell scripts create OUs, groups, a GPO, and a fine-grained password policy. They were not tested during this update. To preview the JML reference implementation without making system changes, run:
+The PowerShell scripts configure OUs, groups, a GPO, and a fine-grained password policy. They were not tested during this update. To preview the JML reference implementation without making system changes, run:
 
 ```powershell
 Import-Module ActiveDirectory

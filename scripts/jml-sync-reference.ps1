@@ -45,7 +45,7 @@ foreach ($row in Import-Csv $CsvPath) {
 
     # Joiner
     if (-not $user) {
-        if (-not $PSCmdlet.ShouldProcess($id, "Create account in $target")) { continue }
+        if (-not $PSCmdlet.ShouldProcess($id, "Provision account in $target")) { continue }
         if (-not $initialPassword) { $initialPassword = Read-Host "Initial password" -AsSecureString }
         New-ADUser -Name $id -SamAccountName $id -UserPrincipalName "$id@lab.local" -Path $UserOU `
             -AccountPassword $initialPassword -ChangePasswordAtLogon $true -Enabled $true
