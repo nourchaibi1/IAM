@@ -19,10 +19,10 @@ DC01 is the domain controller for `lab.local`, with internal address `192.168.56
    .\scripts\01-ad-structure.ps1
    ```
 
-4. The script creates the OUs and the global security groups `GG-SOC-Admins` and `GG-SOC-Users`.
+4. The script configures the OUs and the global security groups `GG-SOC-Admins` and `GG-SOC-Users`.
 5. `jdoe` is in `GG-SOC-Admins`, and `asmith` is in `GG-SOC-Users`.
 
-The script was not run during this repository update. It creates objects without checking whether they already exist, so review the target domain before running it again.
+The script was not run during this repository update. It adds objects without checking whether they already exist, so review the target domain before running it again.
 
 ## Verification commands
 

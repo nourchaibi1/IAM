@@ -1,4 +1,4 @@
-# Recreates the OUs and role groups. Run on the DC.
+# Rebuilds the OUs and role groups. Run on the DC.
 $base = "DC=lab,DC=local"
 "UserAccounts","Privileged","ServiceAccounts","Groups","Servers" | ForEach-Object {
     New-ADOrganizationalUnit -Name $_ -Path $base

@@ -58,4 +58,4 @@ Manual PowerShell evidence for the Mover RBAC update:
 
 ## Result and next improvements
 
-The project automation applied HR changes through midPoint to AD on a one-minute schedule. The included reference implementation operates directly on AD and does not recreate the original midPoint sync integration. The original deployment configuration, CSV mapping, and cron command remain unavailable.
+The project automation applied HR changes through midPoint to AD on a one-minute schedule. The included reference implementation operates directly on AD and does not reproduce the original midPoint sync integration. The original deployment configuration, CSV mapping, and cron command remain unavailable.
