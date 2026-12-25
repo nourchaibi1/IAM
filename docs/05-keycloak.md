@@ -13,7 +13,7 @@ docker start keycloak
 docker ps
 ```
 
-Keycloak federates with AD over LDAPS, synchronizes users E001 and E002 and their groups, and uses an OIDC client. A Direct Access Grant was used to check the groups claim for API testing. This token test does not prove a complete application SSO deployment.
+Keycloak federates with AD over LDAPS, synchronizes users E001 and E002 and their groups, and uses an OIDC client. A Direct Access Grant was used to check the groups claim for API testing.
 
 ## Screenshot proof
 

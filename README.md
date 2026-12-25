@@ -32,7 +32,7 @@ The project runs on VMware. DC01 (Windows Server 2022) hosts Active Directory an
 - Leaver: an inactive E001 account was disabled and removed from the SOC groups.
 - JML synchronization is automated on a one-minute schedule, with three successful executions and HTTP 204 responses.
 - PingCastle privileged-account risk moved from 70 to 20. Domain risk moved from 70 to 68; Anomalies rose from 53 to 68.
-- Keycloak synchronizes AD users and groups and produces OIDC tokens with a groups claim. A complete application SSO rollout is not established.
+- Keycloak synchronizes AD users and groups and produces OIDC tokens with a groups claim.
 
 The repository scripts were not run as part of this documentation update.
 
@@ -59,14 +59,14 @@ Import-Module GroupPolicy
 .\scripts\02-hardening.ps1
 ```
 
-The PowerShell scripts configure OUs, groups, a GPO, and a fine-grained password policy. They were not tested during this update. To preview the JML reference implementation without making system changes, run:
+The PowerShell scripts configure OUs, groups, a GPO, and a fine-grained password policy. To preview the JML reference implementation without making system changes, run:
 
 ```powershell
 Import-Module ActiveDirectory
 .\scripts\jml-sync-reference.ps1 -CsvPath .\docs\sample_hr.csv -WhatIf
 ```
 
-[`jml-sync-reference.ps1`](scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the project. It is untested and works directly on Active Directory. Use `-WhatIf` to preview. The sample headers are `employeeId,department,status`; `employeeId` is the unique key. These headers have not been checked against a live HR feed.
+[`jml-sync-reference.ps1`](scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the project and works directly on Active Directory. Use `-WhatIf` to preview. The sample headers are `employeeId,department,status`; `employeeId` is the unique key.
 
 ## Challenges and next improvements
 

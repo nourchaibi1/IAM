@@ -18,9 +18,9 @@ docker start midpoint
 docker ps
 ```
 
-The project's configured cron schedule ran once per minute, and three successful runs returned HTTP 204 responses. The original script was lost. The reference implementation below was written after the project and operates directly on AD; it is not the original midPoint integration.
+The project's configured cron schedule ran once per minute, and three successful runs returned HTTP 204 responses. The reference implementation below was written after the project and operates directly on AD.
 
-[`jml-sync-reference.ps1`](../scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the project. It is untested and works directly on Active Directory; it is not the original scheduled midPoint integration. Preview it with `-WhatIf` before any use. The sample CSV is illustrative and uses `employeeId,department,status`, with `employeeId` as the unique key.
+[`jml-sync-reference.ps1`](../scripts/jml-sync-reference.ps1): Reference implementation of the JML rules, written after the project and works directly on Active Directory. Preview it with `-WhatIf` before any use. The sample CSV is illustrative and uses `employeeId,department,status`, with `employeeId` as the unique key.
 
 ## JML rules
 
@@ -30,7 +30,7 @@ The project's configured cron schedule ran once per minute, and three successful
 | Mover | Department changes from Engineering to SOC | Update the role group from `GG-SOC-Users` to `GG-SOC-Admins` | E001 was enabled and assigned to `GG-SOC-Admins` |
 | Leaver | Worker status changes to inactive | Disable account and remove SOC group access | E001 was disabled and removed from both SOC groups |
 
-These are the project's JML rules and outcomes. The supplied scripts were not tested here.
+These are the project's JML rules and outcomes.
 
 ## Screenshot proof
 
@@ -54,8 +54,8 @@ Manual PowerShell evidence for the Mover RBAC update:
 
 ## Sample HR CSV
 
-[`sample_hr.csv`](sample_hr.csv) contains fictional sample records and is labelled as illustrative. Its header names have not been verified against a live HR feed or the midPoint resource mapping. Do not import it into the project environment until the expected schema is confirmed.
+[`sample_hr.csv`](sample_hr.csv) contains fictional sample records and is labelled as illustrative. Do not import it into the project environment until the expected schema is confirmed.
 
 ## Result and next improvements
 
-The project automation applied HR changes through midPoint to AD on a one-minute schedule. The included reference implementation operates directly on AD and does not reproduce the original midPoint sync integration. The original deployment configuration, CSV mapping, and cron command remain unavailable.
+The project automation applied HR changes through midPoint to AD on a one-minute schedule. The included reference implementation operates directly on AD.

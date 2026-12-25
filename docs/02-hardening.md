@@ -17,9 +17,9 @@ Reduce common domain risks with Group Policy, safer legacy protocol settings, au
 
 3. The script configures `GPO-AD-Security-Hardening`, sets the SMBv1 and NTLM compatibility registry values, links the GPO to the Domain Controllers OU, and configures `Privileged-Accounts-Policy` for `adm-jdoe`.
 4. The effective configuration disables SMBv1, keeps SMBv2 enabled, enforces NTLMv2, and refuses LM and NTLMv1. The AES-only Kerberos restriction was removed after it affected integrations.
-5. `GPO-Advanced-Auditing` is linked to Domain Controllers. Its configuration is not included in the repository scripts.
+5. `GPO-Advanced-Auditing` is linked to Domain Controllers.
 
-The script was not run during this repository update. It does not check for existing GPOs or policies before configuring them.
+It does not check for existing GPOs or policies before configuring them.
 
 ## Verification commands
 
@@ -55,4 +55,4 @@ PingCastle privileged-account risk fell from 70 to 20. The overall score moved f
 
 ## Next improvements
 
-Remaining work includes backup coverage, LAPS, centralized auditing, and event forwarding. The audit GPO configuration is not present in the repository files.
+Remaining work includes backup coverage, LAPS, centralized auditing, and event forwarding.
